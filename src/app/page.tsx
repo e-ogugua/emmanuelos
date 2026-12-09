@@ -135,6 +135,9 @@ import { Settings } from '@/lib/icons'
 import { Button } from '@/components/ui/button'
 import { useAdmin } from '@/contexts/AdminContext'
 
+// The portfolio numbers come from sample data, so they are hidden unless this is switched on.
+const SHOW_SAMPLE_ANALYTICS = process.env.NEXT_PUBLIC_SHOW_SAMPLE_ANALYTICS === 'true'
+
 export default function HomePage() {
   const [apps, setApps] = useState<App[]>([])
   const [loading, setLoading] = useState(true)
@@ -277,7 +280,7 @@ export default function HomePage() {
       {/* Main Content */}
       <main className="relative max-w-7xl mx-auto px-6 py-8">
         {/* Analytics Dashboard */}
-        <AnalyticsSection analyticsData={analyticsData} />
+        {SHOW_SAMPLE_ANALYTICS && <AnalyticsSection analyticsData={analyticsData} />}
 
         {/* Admin Panel - Super Explorer */}
         {isAdmin && (
@@ -389,33 +392,13 @@ export default function HomePage() {
                 </motion.div>
 
                 <h3 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 drop-shadow-lg bg-gradient-to-r from-white via-sky-100 to-indigo-100 bg-clip-text text-transparent">
-                  Ready to Transform Ideas into Reality?
+                  Have a project in mind?
                 </h3>
 
                 <p className="text-slate-100 max-w-2xl mx-auto text-lg md:text-xl leading-relaxed drop-shadow-md font-normal mb-8">
-                  Let&apos;s collaborate on innovative solutions that drive results. From concept to deployment, I bring expertise in modern web technologies and strategic thinking to every project.
+                  I build websites and web apps. Send me a message and tell me what you need.
                 </p>
 
-                {/* Professional Stats */}
-                <motion.div
-                  className="grid grid-cols-3 gap-6 md:gap-8 max-w-lg mx-auto mb-8"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.7, ease: 'easeOut' }}
-                >
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-sky-300 mb-1">15+</div>
-                    <div className="text-sm text-slate-200">Projects Delivered</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-indigo-300 mb-1">100%</div>
-                    <div className="text-sm text-slate-200">Client Satisfaction</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-purple-300 mb-1">24/7</div>
-                    <div className="text-sm text-slate-200">Support Available</div>
-                  </div>
-                </motion.div>
               </div>
 
               {/* Glowing Portfolio Button */}
