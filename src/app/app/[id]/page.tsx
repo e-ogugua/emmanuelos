@@ -197,7 +197,7 @@ export default function AppDetailPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
       {/* Hero Section with Enhanced Professional Styling */}
-      <header className="relative h-[400px] md:h-[450px] lg:h-[500px] bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
+      <header className="relative overflow-hidden h-[400px] md:h-[450px] lg:h-[500px] bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
         {/* Enhanced gradient overlays for depth and professionalism */}
         <div className="absolute inset-0 bg-gradient-to-r from-sky-100/90 via-blue-100/70 to-indigo-100/90 backdrop-blur-sm"></div>
         <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-white/20"></div>
