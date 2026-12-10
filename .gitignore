@@ -1,7 +1,10 @@
 node_modules
 .vercel
-.env*.local
 .next
 .next/
 *.log
 .DS_Store
+
+# Environment variables (keep .env.example)
+.env*
+!.env.example
