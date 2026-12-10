@@ -47,10 +47,10 @@ export function AppHeader({ onAdminClick }: AppHeaderProps) {
               transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
             >
               <p className="text-base md:text-lg lg:text-xl text-slate-700 font-medium leading-relaxed">
-                System-Wide Analytics, Reporting & Tracking Dashboard
+                The web apps I have built and published
               </p>
               <p className="text-xs md:text-sm text-slate-600 max-w-2xl leading-relaxed">
-                Centralized command center for monitoring and managing your complete application portfolio with real-time insights and comprehensive analytics.
+                Open an app to see screenshots, what it does and a link to the live site.
               </p>
 
               {/* Portfolio Button - Moved under the text */}

@@ -63,6 +63,9 @@ function getAppColorScheme(appName: string) {
   }
 }
 
+// The charts on the analytics tab use sample data, so the tab is hidden unless this is switched on.
+const SHOW_SAMPLE_ANALYTICS = process.env.NEXT_PUBLIC_SHOW_SAMPLE_ANALYTICS === 'true'
+
 export default function AppDetailPage() {
   const params = useParams()
   const [app, setApp] = useState<App | null>(null)
@@ -194,7 +197,7 @@ export default function AppDetailPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
       {/* Hero Section with Enhanced Professional Styling */}
-      <header className="relative h-[400px] md:h-[450px] lg:h-[500px] bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
+      <header className="relative overflow-hidden h-[400px] md:h-[450px] lg:h-[500px] bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
         {/* Enhanced gradient overlays for depth and professionalism */}
         <div className="absolute inset-0 bg-gradient-to-r from-sky-100/90 via-blue-100/70 to-indigo-100/90 backdrop-blur-sm"></div>
         <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-white/20"></div>
@@ -319,7 +322,7 @@ export default function AppDetailPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          {['overview', 'analytics', ...(app.live_url?.toLowerCase() !== 'coming soon' ? ['github'] : []), 'feedback'].map((tab) => (
+          {['overview', ...(SHOW_SAMPLE_ANALYTICS ? ['analytics'] : []), ...(app.live_url?.toLowerCase() !== 'coming soon' ? ['github'] : []), 'feedback'].map((tab) => (
             <Button
               key={tab}
               variant={activeTab === tab ? 'default' : 'ghost'}
@@ -400,7 +403,8 @@ export default function AppDetailPage() {
                           {app.screenshots.map((screenshot: string, index: number) => (
                             <button
                               key={index}
-                              className={`w-2 h-2 md:w-3 md:h-3 lg:w-4 lg:h-4 rounded-full transition-all duration-300 border thumbnail-hover ${
+                              aria-label={`View screenshot ${index + 1}`}
+                              className={`relative before:absolute before:-inset-y-4 before:-inset-x-1 before:content-[''] w-2 h-2 md:w-3 md:h-3 lg:w-4 lg:h-4 rounded-full transition-all duration-300 border thumbnail-hover ${
                                 index === currentScreenshotIndex
                                   ? 'bg-sky-400 scale-125 shadow-lg ring-1 ring-sky-300/50 border-sky-300'
                                   : 'bg-white/60 hover:bg-white/90 border-white/30 hover:border-white/50 hover:scale-110'
@@ -764,34 +768,11 @@ export default function AppDetailPage() {
                       🔗 Share App
                     </Button>
 
-                    <Button variant="outline" className="flex-1 glass-button">
-                      💬 Leave Feedback
+                    <Button asChild variant="outline" className="flex-1 glass-button">
+                      <a href={`mailto:emmachuka@gmail.com?subject=${encodeURIComponent('Feedback on ' + app.name)}`}>💬 Leave Feedback</a>
                     </Button>
                   </div>
 
-                  <div className="mt-6 p-4 bg-white/5 rounded-lg">
-                    <h4 className="font-semibold mb-2">Quick Feedback</h4>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Help improve this application by sharing your thoughts and suggestions.
-                    </p>
-                    <textarea
-                      className="w-full p-3 bg-background border border-white/10 rounded-md text-sm resize-none"
-                      rows={4}
-                      placeholder="Your feedback..."
-                      disabled={typeof window === 'undefined'}
-                    />
-                    <Button
-                      className="mt-2 glass-button"
-                      disabled={typeof window === 'undefined'}
-                      onClick={() => {
-                        if (typeof window !== 'undefined') {
-                          alert('Feedback submitted! Thank you for your input.')
-                        }
-                      }}
-                    >
-                      Submit Feedback
-                    </Button>
-                  </div>
                 </CardContent>
               </Card>
             </div>
@@ -800,7 +781,7 @@ export default function AppDetailPage() {
       </main>
 
       {/* Footer with Home Page Style */}
-      <footer className="relative bg-gradient-to-r from-slate-900/80 via-blue-900/60 to-indigo-900/80 backdrop-blur-md border-t border-white/20 py-16 mt-16">
+      <footer className="relative overflow-hidden bg-gradient-to-r from-slate-900/80 via-blue-900/60 to-indigo-900/80 backdrop-blur-md border-t border-white/20 py-16 mt-16">
         {/* Enhanced background overlay for better text contrast */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10"></div>
 
@@ -830,33 +811,13 @@ export default function AppDetailPage() {
                 </motion.div>
 
                 <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 drop-shadow-lg bg-gradient-to-r from-white via-sky-100 to-indigo-100 bg-clip-text text-transparent">
-                  Ready to Transform Ideas into Reality?
+                  Have a project in mind?
                 </h3>
 
                 <p className="text-slate-100 max-w-2xl mx-auto text-xl leading-relaxed drop-shadow-md font-medium mb-8">
-                  Let&apos;s collaborate on innovative solutions that drive results. From concept to deployment, I bring expertise in modern web technologies and strategic thinking to every project.
+                  I build websites and web apps. Send me a message and tell me what you need.
                 </p>
 
-                {/* Professional Stats */}
-                <motion.div
-                  className="grid grid-cols-3 gap-6 md:gap-8 max-w-lg mx-auto mb-8"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.7 }}
-                >
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-sky-300 mb-1">15+</div>
-                    <div className="text-sm text-slate-200">Projects Delivered</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-indigo-300 mb-1">100%</div>
-                    <div className="text-sm text-slate-200">Client Satisfaction</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-purple-300 mb-1">24/7</div>
-                    <div className="text-sm text-slate-200">Support Available</div>
-                  </div>
-                </motion.div>
               </div>
 
               {/* Glowing Portfolio Button */}
@@ -892,7 +853,7 @@ export default function AppDetailPage() {
                 transition={{ duration: 0.5, delay: 0.8 }}
               >
                 <p className="text-slate-200 text-sm">
-                  Ready to discuss your project? <span className="text-sky-300 font-medium hover:text-sky-200 cursor-pointer transition-colors">Let&apos;s schedule a call</span>
+                  Ready to talk about your project? <a href="mailto:emmachuka@gmail.com" className="inline-flex min-h-[44px] items-center text-sky-300 font-medium hover:text-sky-200 transition-colors">Send me an email</a>
                 </p>
               </motion.div>
             </div>
