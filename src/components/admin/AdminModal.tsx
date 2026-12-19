@@ -17,8 +17,9 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
-  const handleLogin = () => {
-    if (loginAsAdmin(password)) {
+  const handleLogin = async () => {
+    const ok = await loginAsAdmin(password)
+    if (ok) {
       setPassword('')
       setError('')
       onClose()

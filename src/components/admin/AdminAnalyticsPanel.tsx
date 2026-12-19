@@ -24,8 +24,9 @@ export function AdminAnalyticsPanel() {
 
   const summary = getAnalyticsSummary()
 
-  const handleLogin = () => {
-    if (loginAsAdmin(password)) {
+  const handleLogin = async () => {
+    const ok = await loginAsAdmin(password)
+    if (ok) {
       setPassword('')
     } else {
       alert('Invalid admin password')

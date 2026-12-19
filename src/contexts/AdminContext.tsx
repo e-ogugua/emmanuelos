@@ -4,30 +4,28 @@ import { createContext, useContext, useState, useEffect } from 'react'
 
 interface AdminContextType {
   isAdmin: boolean
-  adminPassword: string
-  loginAsAdmin: (password: string) => boolean
+  adminToken: string
+  loginAsAdmin: (password: string) => Promise<boolean>
   logoutAdmin: () => void
 }
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined)
 
-// Admin password for development (implement proper authentication in production)
-const ADMIN_PASSWORD = 'emmanuelos2025'
+const STORAGE_KEY = 'emmanuelos-admin'
+const TOKEN_KEY = 'emmanuelos-admin-token'
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   // Initialize state based on localStorage availability (SSR-safe)
   const [isAdmin, setIsAdmin] = useState(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('emmanuelos-admin')
-      return stored === 'true'
+      return localStorage.getItem(STORAGE_KEY) === 'true'
     }
     return false
   })
 
-  const [adminPassword, setAdminPassword] = useState(() => {
+  const [adminToken, setAdminToken] = useState(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('emmanuelos-admin')
-      return stored === 'true' ? ADMIN_PASSWORD : ''
+      return localStorage.getItem(TOKEN_KEY) || ''
     }
     return ''
   })
@@ -35,38 +33,44 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Only run on client side and only if not already initialized
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('emmanuelos-admin')
+      const stored = localStorage.getItem(STORAGE_KEY)
       if (stored === 'true') {
         setIsAdmin(true)
-        setAdminPassword(ADMIN_PASSWORD)
       }
     }
   }, [])
 
-  const loginAsAdmin = (password: string): boolean => {
-    if (password === ADMIN_PASSWORD) {
+  const loginAsAdmin = async (password: string): Promise<boolean> => {
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      })
+      if (!res.ok) return false
+      const { token } = await res.json()
+      if (!token) return false
       setIsAdmin(true)
-      setAdminPassword(password)
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('emmanuelos-admin', 'true')
-      }
+      setAdminToken(token)
+      localStorage.setItem(STORAGE_KEY, 'true')
+      localStorage.setItem(TOKEN_KEY, token)
       return true
+    } catch {
+      return false
     }
-    return false
   }
 
   const logoutAdmin = () => {
     setIsAdmin(false)
-    setAdminPassword('')
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('emmanuelos-admin')
-    }
+    setAdminToken('')
+    localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(TOKEN_KEY)
   }
 
   return (
     <AdminContext.Provider value={{
       isAdmin,
-      adminPassword,
+      adminToken,
       loginAsAdmin,
       logoutAdmin
     }}>
