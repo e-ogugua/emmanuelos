@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabaseClient'
+import { tokenFromRequest, verifyAdminToken } from '@/lib/adminAuth'
+
+function unauthorized() {
+  return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+}
 
 export async function GET(request: Request) {
   try {
-    // Check if user is admin (you would implement proper auth here)
-    const { searchParams } = new URL(request.url)
-    const adminKey = searchParams.get('admin')
-
-    if (adminKey !== 'emmanuelos2025') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!verifyAdminToken(tokenFromRequest(request))) {
+      return unauthorized()
     }
 
     const { data: apps, error } = await supabase
@@ -30,6 +31,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    if (!verifyAdminToken(tokenFromRequest(request))) {
+      return unauthorized()
+    }
     const appData = await request.json()
 
     // Validate required fields
@@ -65,6 +69,9 @@ export async function POST(request: Request) {
 
 export async function PUT(request: Request) {
   try {
+    if (!verifyAdminToken(tokenFromRequest(request))) {
+      return unauthorized()
+    }
     const { id, ...updateData } = await request.json()
 
     if (!id) {
@@ -95,6 +102,9 @@ export async function PUT(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    if (!verifyAdminToken(tokenFromRequest(request))) {
+      return unauthorized()
+    }
     const { searchParams } = new URL(request.url)
     const id = searchParams.get('id')
 

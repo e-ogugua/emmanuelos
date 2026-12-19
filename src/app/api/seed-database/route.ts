@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabaseClient'
 import seedData from '@/data/someOfMyApps'
+import { tokenFromRequest, verifyAdminToken } from '@/lib/adminAuth'
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
+    if (!verifyAdminToken(tokenFromRequest(request))) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
     // Transform seed data to match Supabase schema
     const transformedData = seedData.map((app, index) => ({
       id: `app-${Date.now()}-${index}`, // Generate unique ID for each app
